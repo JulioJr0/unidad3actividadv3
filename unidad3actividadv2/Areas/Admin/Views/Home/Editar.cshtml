@@ -1,0 +1,65 @@
+﻿@model unidad3actividadv2.Areas.Admin.Models.EditarAdminEspeciesViewModel
+
+@{
+    ViewData["Title"] = "Editar Especie - ZooPlanet";
+    Layout = "LayoutAdmin";
+}
+
+<h2 class="admin-title">Editar Especie</h2>
+
+<section class="message message-success">
+    Editando: <strong>@Model.Nombre</strong>
+</section>
+
+<form class="admin-form" method="post" action="~/Admin/Home/Editar" enctype="multipart/form-data">
+    @Html.ValidationSummary()
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <section class="form-group">
+        <label for="especie" class="form-label">Nombre de la Especie</label>
+        <input type="text" id="especie" class="form-input" name="Nombre" value="@Model.Nombre" required>
+    </section>
+
+    <section class="form-group">
+        <label for="clase" class="form-label">Clase</label>
+        <select id="clase" class="form-select" required name="IdClase">
+            @foreach (var clase in Model.ClaseAdmin)
+            {
+                <option value="@clase.Id" @(clase.Id == Model.IdClase ? "selected" : "")> @clase.Nombre</option>
+            }
+        </select>
+    </section>
+
+    <section class="form-group">
+        <label for="habitat" class="form-label">Hábitat</label>
+        <input type="text" id="habitat" class="form-input" value="@Model.Habitat" name="Habitat" required>
+    </section>
+
+    <section class="form-group">
+        <label for="peso" class="form-label">Peso (kg)</label>
+        <input type="number" id="peso" class="form-input" value="@Model.Peso" name="Peso" step="0.01" required>
+    </section>
+
+    <section class="form-group">
+        <label for="tamaño" class="form-label">Tamaño (cm)</label>
+        <input type="number" id="tamaño" class="form-input" value="@Model.Tamaño" name="Tamaño" required>
+    </section>
+
+    <section class="form-group">
+        <label for="imagen" class="form-label">Imagen Actual</label>
+        <div style="margin-bottom: 0.5rem;">
+            <img src="~/especies/@(Model.Id).jpg" alt="@Model.Nombre" style="width: 150px; height: 150px; object-fit: cover; border-radius: 8px;">
+        </div>
+        <input type="file" id="imagen" name="Imagen" class="form-file" accept="image/jpeg"><!--mandar name Imagen-->
+        <small style="color: var(--text-color); font-size: 0.9rem;">Dejar vacío para mantener la imagen actual</small>
+    </section>
+
+    <section class="form-group">
+        <label for="observaciones" class="form-label">Observaciones</label>
+        <textarea id="observaciones" name="Observaciones" class="form-textarea" required>@Model.Observaciones</textarea>
+    </section>
+
+    <section class="btn-group">
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a href="~/Admin/Home/Index" class="btn btn-secondary">Cancelar</a>
+    </section>
+</form>

@@ -1,0 +1,22 @@
+﻿@model unidad3actividadv2.Areas.Admin.Models.EliminarAdminEspeciesViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Especie - ZooPlanet";
+    Layout = "LayoutAdmin";
+}
+<form action="~/Admin/Home/Eliminar" method="post">
+    <input type="hidden" value="@Model.Id" name="Id"/>
+    <h2 class="admin-title">Eliminar Especie</h2>
+
+
+    <section style="text-align: center; margin: 2rem 0;">
+        <h3 style="color: #d32f2f; margin-bottom: 1rem;">¿Estás seguro de eliminar esta especie?</h3>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>@Model.Nombre</strong></p>
+        <p style="color: var(--text-color); margin-bottom: 2rem;">Clase: @Model.Clase</p>
+    </section>
+
+    <section class="btn-group">
+        <input type="submit" class="btn btn-danger" value="Confirmar Eliminación" />
+        <a href="~/Admin/Home/Index" class="btn btn-secondary">Cancelar</a>
+    </section>
+</form>

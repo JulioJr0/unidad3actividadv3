@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Especie - ZooPlanet</title>
+    <link href="administrador.css" rel="stylesheet">
+</head>
+<body>
+    <header class="admin-header">
+        <nav class="admin-nav">
+            <h1 class="admin-logo"><a href="index.html"><b>Zoo</b>Planet Admin</a></h1>
+            <ul class="admin-menu">
+                <li><a href="../index.html">Sitio Principal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <article class="admin-card">
+            <h2 class="admin-title">Agregar Nueva Especie</h2>
+
+            <form class="admin-form">
+                <section class="form-group">
+                    <label for="especie" class="form-label">Nombre de la Especie</label>
+                    <input type="text" id="especie" class="form-input" placeholder="Ej: Águila Real" required>
+                </section>
+
+                <section class="form-group">
+                    <label for="clase" class="form-label">Clase</label>
+                    <select id="clase" class="form-select" required>
+                        <option value="">Seleccionar clase...</option>
+                        <option value="aves">Aves</option>
+                        <option value="mamiferos">Mamíferos</option>
+                        <option value="reptiles">Reptiles</option>
+                        <option value="anfibios">Anfibios</option>
+                        <option value="peces">Peces</option>
+                    </select>
+                </section>
+
+                <section class="form-group">
+                    <label for="habitat" class="form-label">Hábitat</label>
+                    <input type="text" id="habitat" class="form-input" placeholder="Ej: Montañas, Bosques, Lagos..." required>
+                </section>
+
+                <section class="form-group">
+                    <label for="peso" class="form-label">Peso (kg)</label>
+                    <input type="number" id="peso" class="form-input" step="0.01" placeholder="Ej: 6.50" required>
+                </section>
+
+                <section class="form-group">
+                    <label for="tamaño" class="form-label">Tamaño (cm)</label>
+                    <input type="number" id="tamaño" class="form-input" placeholder="Ej: 95" required>
+                </section>
+
+                <section class="form-group">
+                    <label for="imagen" class="form-label">Imagen</label>
+                    <input type="file" id="imagen" class="form-file" accept="image/*" required>
+                </section>
+
+                <section class="form-group">
+                    <label for="observaciones" class="form-label">Observaciones</label>
+                    <textarea id="observaciones" class="form-textarea" placeholder="Descripción y características de la especie..." required></textarea>
+                </section>
+
+                <section class="btn-group">
+                    <button type="submit" class="btn btn-success">Guardar Especie</button>
+                    <a href="index.html" class="btn btn-secondary">Cancelar</a>
+                </section>
+            </form>
+        </article>
+    </main>
+</body>
+</html>
